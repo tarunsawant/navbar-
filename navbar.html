@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+
+<header class="bg-white relative z-50">
+
+    <nav class="max-w-[1240px] w-full mx-auto px-4 pt-4 flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="#home">
+            <img src="Logo.png" width="91" height="53" alt="Logo">
+        </a>
+
+        <!-- Desktop Menu -->
+        <ul class="hidden lg:flex items-center gap-[32px]">
+
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#about" class="nav-link">About Us</a></li>
+            <li><a href="#solutions" class="nav-link">Solutions</a></li>
+            <li><a href="#resources" class="nav-link">Resources</a></li>
+
+        </ul>
+
+        <!-- Desktop Button -->
+        <button class="group relative overflow-hidden hidden lg:block text-white text-base font-bold max-w-[169px] w-full cursor-pointer bg-[linear-gradient(130.88deg,#A854E9_-9.14%,#4F91FC_283.16%)] rounded-[61px] py-4 px-[42px]">
+
+            <span class="absolute inset-0 bg-[#6D28D9] opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+
+            <span class="relative z-10">Contact Us</span>
+
+        </button>
+
+        <!-- Hamburger -->
+        <button id="menuBtn" class="lg:hidden relative z-[60] flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-md border border-black/20">
+
+            <span id="line1" class="h-[1.5px] w-5 bg-black transition-all duration-300"></span>
+
+            <span id="line2" class="h-[1.5px] w-5 bg-black transition-all duration-300"></span>
+
+            <span id="line3" class="h-[1.5px] w-5 bg-black transition-all duration-300"></span>
+
+        </button>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="fixed top-0 right-0 z-50 h-screen w-[70%] max-w-[350px] bg-white pt-28 shadow-xl translate-x-full transition-transform duration-500 ease-in-out lg:hidden">
+
+            <ul class="flex flex-col items-center justify-center gap-8">
+
+                <li><a href="#home" class="nav-link mobile-link">Home</a></li>
+
+                <li><a href="#about" class="nav-link mobile-link">About Us</a></li>
+
+                <li><a href="#solutions" class="nav-link mobile-link">Solutions</a></li>
+
+                <li><a href="#resources" class="nav-link mobile-link">Resources</a></li>
+
+                <li>
+                    <button id="mobileContact" class="text-white text-lg font-bold cursor-pointer bg-[linear-gradient(130.88deg,#A854E9_-9.14%,#4F91FC_283.16%)] rounded-[61px] py-4 px-[42px]">
+                        Contact Us
+                    </button>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- Overlay -->
+        <div id="overlay" class="fixed inset-0 z-40 bg-black/40 opacity-0 invisible transition-all duration-300 lg:hidden"></div>
+
+    </nav>
+
+</header>
+
+
+<style type="text/tailwindcss">
+
+   
+.nav-link {
+    @apply inline-block text-[rgba(0,0,0,0.7)] text-lg leading-[150%] font-medium relative transition-colors duration-300 hover:text-black;
+}
+
+.nav-link::after {
+    content: "";
+    @apply absolute left-0 bottom-[-6px] h-[2px] w-full rounded-full bg-[#A854E9] scale-x-0 transition-transform duration-300;
+}
+
+.nav-link:hover::after {
+    @apply scale-x-100;
+}
+
+</style>
+
+
+<script>
+
+   
+let menuBtn = document.querySelector("#menuBtn");
+let mobileMenu = document.querySelector("#mobileMenu");
+let overlay = document.querySelector("#overlay");
+
+let line1 = document.querySelector("#line1");
+let line2 = document.querySelector("#line2");
+let line3 = document.querySelector("#line3");
+
+let mobileLinks = document.querySelectorAll(".mobile-link");
+let mobileContact = document.querySelector("#mobileContact");
+
+menuBtn.addEventListener("click", function () {
+
+    mobileMenu.classList.toggle("translate-x-full");
+    mobileMenu.classList.toggle("translate-x-0");
+
+    overlay.classList.toggle("opacity-0");
+    overlay.classList.toggle("invisible");
+    overlay.classList.toggle("opacity-100");
+    overlay.classList.toggle("visible");
+
+    line1.classList.toggle("translate-y-[6.5px]");
+    line1.classList.toggle("rotate-45");
+
+    line2.classList.toggle("opacity-0");
+
+    line3.classList.toggle("-translate-y-[6.5px]");
+    line3.classList.toggle("-rotate-45");
+
+    document.body.style.overflow =
+        mobileMenu.classList.contains("translate-x-0") ? "hidden" : "auto";
+
+});
+
+function closeMenu() {
+    if (mobileMenu.classList.contains("translate-x-0")) {
+        menuBtn.click();
+    }
+}
+
+overlay.addEventListener("click", closeMenu);
+
+mobileLinks.forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+});
+
+mobileContact.addEventListener("click", closeMenu);
+
+
+</script>
+
+</body>
+</html>
